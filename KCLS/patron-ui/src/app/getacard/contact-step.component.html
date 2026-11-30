@@ -4,10 +4,6 @@
   local library, or topics that matter to you.
 </p>
 
-<div *ngIf="state.accountType === 'full'" i18n class="gac-help">
-  All-Access Card accounts require either an email address or phone number.
-</div>
-
 <form [formGroup]="state.contactForm">
 
   <div class="gac-grid-2">
@@ -19,12 +15,7 @@
           Email is <strong>required</strong> to receive email notices.
         </ng-container>
         <ng-container *ngIf="state.accountType !== 'ecard'">
-          <ng-container *ngIf="state.wantsEmailNotices()">
-            Email is <b>required</b> for email notices.
-          </ng-container>
-          <ng-container *ngIf="!state.wantsEmailNotices()">
-            Email is <strong>required</strong>
-          </ng-container>
+          Email is <b>required</b> for email notices.
         </ng-container>
       </mat-error>
       <mat-error *ngIf="ctrl('email').hasError('email')" i18n>
@@ -40,15 +31,7 @@
         Phone Number format is <strong>111-222-3333</strong>
       </mat-error>
       <mat-error *ngIf="ctrl('phone').hasError('required')" i18n>
-        <ng-container *ngIf="state.wantsPhoneNotices()">
-          Phone Number is <b>required</b> for phone notices.
-        </ng-container>
-        <ng-container *ngIf="!state.wantsPhoneNotices() && state.wantsTextNotices() && ctrl('smsIsSame').value">
-          Phone Number is <b>required</b> for text notices.
-        </ng-container>
-        <ng-container *ngIf="!state.wantsPhoneNotices() && !(state.wantsTextNotices() && ctrl('smsIsSame').value)">
-          Phone Number is <strong>required</strong>
-        </ng-container>
+        Phone Number is <strong>required</strong>
       </mat-error>
     </mat-form-field>
   </div>

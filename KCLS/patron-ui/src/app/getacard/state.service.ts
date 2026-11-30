@@ -313,7 +313,7 @@ export class GetacardState {
 
         this.contactForm = formBuilder.record({
             email: ['', Validators.email],
-            phone: ['', Validators.pattern(PHONE_REGEX)],
+            phone: ['', [Validators.required, Validators.pattern(PHONE_REGEX)]],
             smsIsSame: true,
             smsNumber: [{value: '', disabled: true}, Validators.pattern(PHONE_REGEX)],
             allEmailNotices: false,
@@ -326,14 +326,11 @@ export class GetacardState {
 
         const cf = this.contactForm;
 
-        cf.get('email')!.valueChanges.subscribe(() => this.applyContactRules());
-
         cf.get('phone')!.valueChanges.subscribe(val => {
             // When the SMS number mirrors the phone number, keep it in sync.
             if (cf.get('smsIsSame')!.value) {
                 cf.get('smsNumber')!.setValue(val, {emitEvent: false});
             }
-            this.applyContactRules();
         });
 
         // "Same for text/SMS": mirror the phone number into the SMS field
@@ -347,12 +344,9 @@ export class GetacardState {
             } else {
                 sms.enable({emitEvent: false});
             }
-            // Mirroring makes the phone number stand in for the SMS number,
-            // which can change whether the phone is required.
-            this.applyContactRules();
         });
 
-        ['allEmailNotices', 'allTextNotices', 'allPhoneNotices'].forEach(name =>
+        ['allEmailNotices', 'allTextNotices'].forEach(name =>
             cf.get(name)!.valueChanges.subscribe(() => this.applyContactRules()));
 
         cf.get('mailingIsSame')!.valueChanges.subscribe(isSame => {
@@ -766,45 +760,28 @@ export class GetacardState {
             && !!this.contactForm.get('allEmailNotices')!.value;
     }
 
-    wantsPhoneNotices(): boolean {
-        return this.phoneSettings.length > 0
-            && !!this.contactForm.get('allPhoneNotices')!.value;
-    }
-
     wantsTextNotices(): boolean {
         return this.textSettings.length > 0
             && !!this.contactForm.get('allTextNotices')!.value;
     }
 
-    // Determines if a contact type (phone/email/etc) is required based
-    // on notice and account type preferences.  Only the required validator
-    // is toggled; the format validators always apply.
+    // Determines if the email and SMS fields are required based on notice
+    // and account type preferences.  The phone number is always required
+    // (for e-cards its last 4 digits become the password).  Only the
+    // required validator is toggled; the format validators always apply.
     private applyContactRules() {
         const cf = this.contactForm;
-        const email = cf.get('email')!;
-        const phone = cf.get('phone')!;
-        const sms = cf.get('smsNumber')!;
 
         const emailRequired =
-            this.accountType === 'ecard' ||
-            this.wantsEmailNotices() ||
-            (this.accountType === 'full' && !phone.value);
+            this.accountType === 'ecard' || this.wantsEmailNotices();
 
-        // When the SMS number mirrors the phone number, text notices make
-        // the phone number the required contact point (the mirrored
-        // smsNumber control is disabled, so its own validator is inert).
-        // E-cards always need one: its last 4 digits become the password.
-        const phoneRequired =
-            this.accountType === 'ecard' ||
-            this.wantsPhoneNotices() ||
-            (this.wantsTextNotices() && !!cf.get('smsIsSame')!.value) ||
-            (this.accountType === 'full' && !email.value);
-
+        // While the SMS number mirrors the phone number its control is
+        // disabled, so this validator is inert and the phone number's own
+        // required validator covers it.
         const smsRequired = this.wantsTextNotices();
 
-        this.setRequired(email, emailRequired);
-        this.setRequired(phone, phoneRequired);
-        this.setRequired(sms, smsRequired);
+        this.setRequired(cf.get('email')!, emailRequired);
+        this.setRequired(cf.get('smsNumber')!, smsRequired);
     }
 
     private setRequired(ctl: AbstractControl, required: boolean) {
