@@ -247,6 +247,12 @@ sub create_pending_account {
 
     $logger->info("Creating all-access account");
 
+    # A phone number is required, in the format the getacard UI enforces.
+    unless (($values->{user}->{day_phone} // '') =~ /\d{3}-\d{3}-\d{4}/) {
+        $logger->error("Patron self-reg: missing or invalid phone number");
+        return {success => 0};
+    }
+
     my $user = Fieldmapper::staging::user_stage->new;
 
     # user
