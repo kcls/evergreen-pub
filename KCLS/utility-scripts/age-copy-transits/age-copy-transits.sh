@@ -21,16 +21,17 @@ SERIES_LIMIT=${SERIES_LIMIT:-25000}
 echo -n "Aging copy transits at "
 date +"%F %T"
 
-echo "Aging standalone transits (batch=$STANDALONE_BATCH_SIZE, max=$STANDALONE_MAX)..."
-echo "$TIMEOUT; CALL action.age_standalone_copy_transits('$AGE_AGE', $STANDALONE_BATCH_SIZE, $STANDALONE_MAX);" | $PSQL
+# Previous version which worked best for transits with no prev_hop chain
+# echo "Aging standalone transits (batch=$STANDALONE_BATCH_SIZE, max=$STANDALONE_MAX)..."
+# echo "$TIMEOUT; CALL action.age_standalone_copy_transits('$AGE_AGE', $STANDALONE_BATCH_SIZE, $STANDALONE_MAX);" | $PSQL
 
 # Once we've aged all of the standalone transits -- no prev_hop chain --
 # uncomment this version which operates on transit chains.  Note this
 # version is slower so we need to wait and turn it on after the transit
 # table has reached a reasonable size.
 # --
-# echo "Aging chained transit series (limit=$SERIES_LIMIT)..."
-# echo "$TIMEOUT; CALL action.age_copy_transits('$AGE_AGE', $SERIES_LIMIT);" | $PSQL
+echo "Aging chained transit series (limit=$SERIES_LIMIT)..."
+echo "$TIMEOUT; CALL action.age_copy_transits('$AGE_AGE', $SERIES_LIMIT);" | $PSQL
 # --
 #
 echo -n "Done aging copy transits at "
