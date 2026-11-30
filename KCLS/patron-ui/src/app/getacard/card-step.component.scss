@@ -20,6 +20,20 @@
   font-size: 0.9rem;
 }
 
+/* The link note between the delivery tiles relies on the flex gap. */
+.gac-choices .gac-note {
+  margin: 0 0 4px;
+}
+
+.gac-new-tab-link {
+  text-decoration: underline;
+}
+
+.gac-new-tab-icon {
+  font-size: 1em;
+  vertical-align: text-bottom;
+}
+
 /* Card design gallery: two-up tiles sized by the column so the border and
    description wrap at the image's edge. */
 .gac-cards {

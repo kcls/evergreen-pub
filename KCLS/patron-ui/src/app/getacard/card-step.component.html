@@ -33,14 +33,23 @@
       (click)="chooseDelivery('Pick up')">
     <span class="material-icons gac-choice-icon" aria-hidden="true">local_library</span>
     <span class="gac-choice-lines">
-      <span class="gac-choice-label" i18n>Pick up at my local library</span>
-      <span class="gac-choice-sub">
-        <ng-container i18n>Ready at any staffed library location</ng-container>
-      </span>
+      <span class="gac-choice-label" i18n>Pick up at my local KCLS library</span>
+      <span class="gac-choice-sub" i18n>Ready at any staffed KCLS library location</span>
     </span>
     <span class="material-icons gac-choice-check" aria-hidden="true"
         *ngIf="state.delivery === 'Pick up'">check_circle</span>
   </button>
+
+  <!-- Kept outside the pickup tile: a link nested in a button also triggers
+       the button and is hidden from screen readers.  Kiosks show no links
+       that navigate away from the app. -->
+  <p class="gac-note" *ngIf="!state.inKioskMode">
+    <a class="gac-new-tab-link" target="_blank" rel="noopener"
+        href="https://kcls.bibliocommons.com/v2/locations?facilities=6a6b6d99f4e5db3d00c55a36">
+      <ng-container i18n>Find a staffed KCLS library location</ng-container>
+      <span class="material-icons gac-new-tab-icon" aria-hidden="true">open_in_new</span>
+    </a>
+  </p>
 
   <!-- Kiosk registrations are pickup-only; cards can't be mailed. -->
   <button type="button" class="gac-choice" role="radio"
