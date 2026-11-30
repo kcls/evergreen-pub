@@ -6,7 +6,14 @@
 
     <ng-container *ngIf="state.registerResult.success">
 
-      <h2 class="gac-title" i18n>Registration successful!</h2>
+      <h2 class="gac-title"
+        *ngIf="state.registerResult.accountType !== 'ecard'" i18n>
+        Registration successful!
+      </h2>
+      <h2 class="gac-title"
+        *ngIf="state.registerResult.accountType === 'ecard'" i18n>
+        Success!
+      </h2>
 
       <!-- All-Access card success -->
       <ng-container *ngIf="state.registerResult.accountType === 'full'">
@@ -94,8 +101,60 @@
 
       <!-- E-card success -->
       <ng-container *ngIf="state.registerResult.accountType === 'ecard'">
+        <p i18n>
+          Congratulations, you now have a <b>temporary</b> KCLS eCard!
+        </p>
+
+        <!-- Kiosks show no links that navigate away from the app; render
+             the same guidance as plain text instead. -->
+        <p class="gac-bold" *ngIf="!state.inKioskMode" i18n>
+          We will mail you a letter with a confirmation code. You will need
+          to go <a href="/eg/opac/ecard/verify">here</a> and type in the
+          confirmation code from the letter to keep your eCard active.
+          eCards expire 60 days from the application date if not confirmed.
+        </p>
+        <p class="gac-bold" *ngIf="state.inKioskMode" i18n>
+          We will mail you a letter with a confirmation code. You will need
+          to type in the confirmation code from the letter to keep your
+          eCard active. eCards expire 60 days from the application date if
+          not confirmed.
+        </p>
+
         <p *ngIf="state.registerResult.barcode" i18n>
-          Your library card number is <b>{{state.registerResult.barcode}}</b>.
+          Your eCard Number is: {{state.registerResult.barcode}}
+        </p>
+
+        <p i18n>
+          Your PIN is the last four digits of your phone number.
+        </p>
+
+        <p *ngIf="!state.inKioskMode" i18n>
+          You can use your eCard immediately. Go to
+          <a href="https://kcls.org">kcls.org</a>. Read, stream, listen,
+          and more.
+        </p>
+        <p *ngIf="state.inKioskMode" i18n>
+          You can use your eCard immediately. Go to kcls.org. Read, stream,
+          listen, and more.
+        </p>
+
+        <p class="gac-bold" i18n>
+          We have sent a copy of this message to your email address. If you
+          do not see an email message from noreply&#64;kcls.org after applying
+          look in your spam or clutter folder.
+        </p>
+
+        <p *ngIf="!state.inKioskMode" i18n>
+          If you want to change your PIN please register your card in the
+          KCLS Catalog
+          <a href="https://kcls.bibliocommons.com/user/registration">click here</a>
+          and then
+          <a href="https://kcls.bibliocommons.com/user/forgot">click here</a>
+          to reset.
+        </p>
+        <p *ngIf="state.inKioskMode" i18n>
+          If you want to change your PIN please register your card in the
+          KCLS Catalog and then reset it there.
         </p>
       </ng-container>
 
