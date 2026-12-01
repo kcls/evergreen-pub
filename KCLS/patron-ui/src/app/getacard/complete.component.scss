@@ -62,18 +62,10 @@
   margin: 20px 0 12px;
 }
 
-.gac-italic {
-  font-style: italic;
-}
-
-.gac-bold {
-  font-weight: 600;
-}
-
-.gac-hr {
-  border: 0;
-  border-top: 1px solid var(--gac-tint-mid);
-  margin: 20px 0;
+/* In kiosk mode gacLink drops the href; the anchor should then read as
+   ordinary text. */
+a:not([href]) {
+  color: inherit;
 }
 
 /* "I'm Done" + auto-redirect note at the foot of the card. */
