@@ -6,157 +6,224 @@
 
     <ng-container *ngIf="state.registerResult.success">
 
-      <h2 class="gac-title"
-        *ngIf="state.registerResult.accountType !== 'ecard'" i18n>
-        Registration successful!
-      </h2>
-      <h2 class="gac-title"
-        *ngIf="state.registerResult.accountType === 'ecard'" i18n>
-        Success!
-      </h2>
+      <h2 class="gac-title" i18n>Congratulations, you're registered!</h2>
 
       <!-- All-Access card success -->
       <ng-container *ngIf="state.registerResult.accountType === 'full'">
 
-        <p *ngIf="state.registerResult.deliveryMethod === 'Mail'" i18n>
-          You have chosen to have your library card mailed to you.
-          It will arrive within 1-2 weeks.
+        <p *ngIf="mailed" i18n>
+          Your All-Access library card is on its way and will arrive within
+          one to two weeks. You'll receive a wallet-size card and a
+          keychain-size card in the design you chose.
         </p>
-
-        <p *ngIf="state.registerResult.deliveryMethod !== 'Mail'" i18n>
-          You have chosen to pick up your library card at your local library.
+        <p *ngIf="!mailed" i18n>
+          Your All-Access library card will be ready for you to pick up at
+          any KCLS library branch. You'll receive a wallet-size card and a
+          keychain-size card in the design you chose.
         </p>
-
-        <!-- Kiosks show no links that navigate away from the app; render
-             the same guidance as plain text instead. -->
-        <p *ngIf="!state.inKioskMode" i18n>
-          You'll need to
-          <a href="https://kcls.org/faqs/what-documents-do-i-need-to-show-to-get-a-library-account/">
-            bring proof of address and photo ID that shows your date of birth
-          </a>
-          to a library to activate your card. (Parents or guardians can help
-          with this for applicants younger than age 18.)
-        </p>
-        <p *ngIf="state.inKioskMode" i18n>
-          You'll need to bring proof of address and photo ID that shows your
-          date of birth to a library to activate your card. (Parents or
-          guardians can help with this for applicants younger than age 18.)
-        </p>
-
-        <p class="gac-italic" *ngIf="!state.inKioskMode" i18n>
-          Reasonable accommodation for individuals with disabilities is available
-          upon request. Accommodations include modifications to policies,
-          programs, appropriate equipment, and services. Contact your
-          <a href="https://kcls.org/accessibility/">community library or visit
-          our accessibility page</a> to request accommodation.
-        </p>
-        <p class="gac-italic" *ngIf="state.inKioskMode" i18n>
-          Reasonable accommodation for individuals with disabilities is available
-          upon request. Accommodations include modifications to policies,
-          programs, appropriate equipment, and services. Contact your
-          community library to request accommodation.
-        </p>
-
-        <hr class="gac-hr"/>
-
-        <h3 class="gac-subhead" i18n>Verification Requirements</h3>
 
         <p i18n>
-          1. Photo identification with birth date (one piece required for adults).
-          Acceptable examples are as follows and may be current or expired:
+          Your All-Access card connects you to everything the library has to
+          offer. Check out
+          <a gacLink="https://kcls.org/books/">books</a>,
+          <a gacLink="https://kcls.org/magazines-and-newspapers/">magazines</a>,
+          <a gacLink="https://kcls.org/music/">CDs</a>, and
+          <a gacLink="https://kcls.org/movies-and-tv/">DVDs</a>
+          at any branch location, or explore our digital library of
+          <a gacLink="https://kcls.org/ebooks/">eBooks</a>,
+          <a gacLink="https://kcls.org/magazines-and-newspapers/">magazines</a>,
+          <a gacLink="https://kcls.org/movies-and-tv/">movies, TV</a>, and
+          <a gacLink="https://kcls.org/music/">music</a>.
+          Build new skills using our
+          <a gacLink="https://kcls.org/resource/?format=7438">research databases</a>,
+          or build new community connections (or something cool!) at a
+          <a gacLink="https://kcls.bibliocommons.com/v2/events">library event</a>.
+        </p>
+
+        <h3 class="gac-subhead" i18n>What Happens Next</h3>
+
+        <p *ngIf="mailed" i18n>
+          When your card arrives, take it to any library branch to activate
+          it. Parents or guardians can help applicants under 18. Please
+          bring:
+        </p>
+        <p *ngIf="!mailed" i18n>
+          Visit any
+          <a gacLink="https://kcls.bibliocommons.com/locations">KCLS library branch</a>
+          to pick up and activate your card. Parents or guardians can help
+          applicants under 18. Please bring:
+        </p>
+
+        <p i18n>
+          <b>One photo ID with your birth date</b>
+          (adults only, current or expired)
         </p>
         <ul>
-          <li i18n>Driver's License</li>
+          <li i18n>Driver's license</li>
           <li i18n>Passport</li>
-          <li i18n>Washington ID Card</li>
-          <li i18n>U.S. Military ID</li>
-          <li i18n>Matricula Consular (issued by Mexican government)</li>
+          <li i18n>Washington ID card</li>
+          <li i18n>U.S. military ID</li>
+          <li i18n>Matrícula Consular (issued by the Mexican government)</li>
         </ul>
 
         <p i18n>
-          2. Address verification matching qualifying residential address and given name
-          (one piece required for adults and minors).
-          Acceptable examples&mdash;chosen document must be current:
+          <b>One proof of address</b>
+          (adults and minors, must be current and show your name and
+          residential address)
         </p>
         <ul>
-          <li i18n>Washington Driver's License</li>
-          <li i18n>Washington ID Card</li>
-          <li i18n>Printed Checks</li>
-          <li i18n>Utility Bill (printout of online bill acceptable)</li>
-          <li i18n>Apartment Lease</li>
-          <li i18n>Voter's Registration</li>
-          <li i18n>King County Tax Bill</li>
-          <li i18n>Other (Must be of a legal or permanent nature)</li>
+          <li i18n>Washington driver's license or ID card</li>
+          <li i18n>Printed checks</li>
+          <li i18n>Utility bill (a printout of an online bill is fine)</li>
+          <li i18n>Apartment lease</li>
+          <li i18n>Voter's registration</li>
+          <li i18n>King County tax bill</li>
+          <li i18n>Other document of a legal or permanent nature</li>
         </ul>
 
-        <p i18n>
-          If residence address differs from mailing address, the residence address
-          determines patron eligibility. You may get a library card today without
-          address verification, but you will be limited to checking out 5 items.
-          If you do not bring address verification, the card will expire after
-          6 months.
+        <p *ngIf="mailed" i18n>
+          No proof of address yet? You can still activate your card, but
+          you'll be limited to checking out 2 items, and the card will
+          expire after 6 months. If your mailing address is different from
+          your residence address, your residence address determines your
+          eligibility.
         </p>
+        <p *ngIf="!mailed" i18n>
+          No proof of address yet? You can still pick up and activate your
+          card, but you'll be limited to checking out 2 items, and the card
+          will expire after 6 months. If your mailing address is different
+          from your residence address, your residence address determines
+          your eligibility.
+        </p>
+
+        <ng-container *ngIf="mailed">
+          <h3 class="gac-subhead" i18n>While You Wait</h3>
+          <p i18n>
+            You don't have to wait to start enjoying the library. Stop by
+            your
+            <a gacLink="https://kcls.bibliocommons.com/locations">local branch</a>
+            to browse the shelves, read a
+            <a gacLink="https://kcls.org/magazines-and-newspapers/">magazine</a>,
+            or
+            <a gacLink="https://booking.kcls.org/pcwebres/pcres/reserve.pl">use a library computer</a>.
+            Check the
+            <a gacLink="https://kcls.bibliocommons.com/v2/events">events calendar</a>
+            for story times,
+            <a gacLink="https://kcls.org/book-groups/">book groups</a>,
+            author talks, and more.
+          </p>
+        </ng-container>
+
+        <ng-container *ngIf="!mailed">
+          <h3 class="gac-subhead" i18n>On Your Next Visit</h3>
+          <p i18n>
+            Once you have your card, you can start borrowing right away.
+            Browse the shelves, read a
+            <a gacLink="https://kcls.org/magazines-and-newspapers/">magazine</a>,
+            or
+            <a gacLink="https://booking.kcls.org/pcwebres/pcres/reserve.pl">use a library computer</a>.
+            Check the
+            <a gacLink="https://kcls.bibliocommons.com/v2/events">events calendar</a>
+            for story times,
+            <a gacLink="https://kcls.org/book-groups/">book groups</a>,
+            author talks, and more, or ask library staff for a
+            <a gacLink="https://kcls.org/bookmatch/">reading recommendation</a>.
+          </p>
+        </ng-container>
 
       </ng-container>
 
-      <!-- E-card success -->
+      <!-- Digital card (e-card) success -->
       <ng-container *ngIf="state.registerResult.accountType === 'ecard'">
+
         <p i18n>
-          Congratulations, you now have a <b>temporary</b> KCLS eCard!
+          Your digital library card is ready to use right now. It's a
+          temporary card, so you'll need to confirm it within 60 days to
+          keep it active.
         </p>
 
-        <!-- Kiosks show no links that navigate away from the app; render
-             the same guidance as plain text instead. -->
-        <p class="gac-bold" *ngIf="!state.inKioskMode" i18n>
-          We will mail you a letter with a confirmation code. You will need
-          to go <a href="/eg/opac/ecard/verify">here</a> and type in the
-          confirmation code from the letter to keep your eCard active.
-          eCards expire 60 days from the application date if not confirmed.
-        </p>
-        <p class="gac-bold" *ngIf="state.inKioskMode" i18n>
-          We will mail you a letter with a confirmation code. You will need
-          to type in the confirmation code from the letter to keep your
-          eCard active. eCards expire 60 days from the application date if
-          not confirmed.
-        </p>
-
-        <p *ngIf="state.registerResult.barcode" i18n>
-          Your eCard Number is: {{state.registerResult.barcode}}
+        <p>
+          <ng-container *ngIf="state.registerResult.barcode">
+            <b i18n>Your digital library card number:</b>
+            {{state.registerResult.barcode}}<br/>
+          </ng-container>
+          <ng-container i18n>
+            <b>Your PIN:</b> the last four digits of your phone number
+          </ng-container>
         </p>
 
         <p i18n>
-          Your PIN is the last four digits of your phone number.
+          Stream or download
+          <a gacLink="https://kcls.org/ebooks/">eBooks</a>,
+          <a gacLink="https://kcls.org/resource/?format=7430">audiobooks</a>,
+          <a gacLink="https://kcls.org/movies-and-tv/">movies, TV</a>, and
+          <a gacLink="https://kcls.org/music/">music</a>.
+          Build community or new skills with
+          <a gacLink="https://kcls.bibliocommons.com/v2/events">virtual events</a>
+          and
+          <a gacLink="https://kcls.org/resource/?format=7444">online courses</a>.
+          Or, for self-learning, dig into our
+          <a gacLink="https://kcls.org/resource/?format=7438">research databases</a>.
         </p>
 
-        <p *ngIf="!state.inKioskMode" i18n>
-          You can use your eCard immediately. Go to
-          <a href="https://kcls.org">kcls.org</a>. Read, stream, listen,
-          and more.
-        </p>
-        <p *ngIf="state.inKioskMode" i18n>
-          You can use your eCard immediately. Go to kcls.org. Read, stream,
-          listen, and more.
+        <h3 class="gac-subhead" i18n>What Happens Next</h3>
+
+        <p i18n>
+          We'll mail you a letter with a confirmation code. When it arrives,
+          <a gacLink="/eg/opac/ecard/verify">enter your code</a>
+          to keep your card active. Digital library cards that aren't
+          confirmed expire 60 days after the application date.
         </p>
 
-        <p class="gac-bold" i18n>
-          We have sent a copy of this message to your email address. If you
-          do not see an email message from noreply&#64;kcls.org after applying
-          look in your spam or clutter folder.
-        </p>
-
-        <p *ngIf="!state.inKioskMode" i18n>
-          If you want to change your PIN please register your card in the
-          KCLS Catalog
-          <a href="https://kcls.bibliocommons.com/user/registration">click here</a>
+        <p i18n>
+          You can use your card number and PIN to log in at
+          <a gacLink="https://kcls.org">kcls.org</a>
+          while you wait. If you'd like a different PIN,
+          <a gacLink="https://kcls.bibliocommons.com/user/registration">register your card in the KCLS Catalog</a>
           and then
-          <a href="https://kcls.bibliocommons.com/user/forgot">click here</a>
-          to reset.
+          <a gacLink="https://kcls.bibliocommons.com/user/forgot">reset your PIN</a>.
         </p>
-        <p *ngIf="state.inKioskMode" i18n>
-          If you want to change your PIN please register your card in the
-          KCLS Catalog and then reset it there.
+
+        <h3 class="gac-subhead" i18n>While You Wait</h3>
+
+        <p i18n>
+          You don't have to wait to start enjoying the library. Browse our
+          <a gacLink="https://kcls.org/resource/">online resources</a>
+          by topic, or check the
+          <a gacLink="https://kcls.bibliocommons.com/v2/events">events calendar</a>
+          for virtual and in-person events. Your digital library card
+          doesn't include physical checkouts, but most residents can upgrade
+          to an All-Access card.
+          <a gacLink="https://kcls.org/contact-us/">Contact us</a>
+          or ask at any branch to learn how.
         </p>
+
+        <p i18n>
+          We've also emailed you a copy of this message from
+          noreply&#64;kcls.org. If you don't see it, check your spam or
+          clutter folder.
+        </p>
+
       </ng-container>
+
+      <h3 class="gac-subhead" i18n>Need an accommodation?</h3>
+
+      <p>
+        <ng-container i18n>
+          Reasonable accommodations for people with disabilities are
+          available on request. Contact your community library or visit our
+          <a gacLink="https://kcls.org/accessibility/">accessibility page</a>
+          to ask.
+        </ng-container>
+        <!-- Nothing but pointers to other sites; omitted on kiosks, which
+             show no links that navigate away from the app. -->
+        <ng-container *ngIf="!state.inKioskMode" i18n>
+          Have questions? Learn more in our
+          <a gacLink="https://kcls.org/faqs">FAQs</a>
+          or read our
+          <a gacLink="https://kcls.bibliocommons.com/info/privacy">Privacy Policy</a>.
+        </ng-container>
+      </p>
 
     </ng-container>
 
@@ -170,8 +237,9 @@
 
     <div class="gac-done">
       <button mat-flat-button type="button" class="gac-done-btn"
-          (click)="done()" i18n>
-        I'm Done
+          (click)="done()">
+        <ng-container *ngIf="state.inKioskMode" i18n>I'm Done</ng-container>
+        <ng-container *ngIf="!state.inKioskMode" i18n>Return to kcls.org</ng-container>
       </button>
       <p class="gac-done-note" i18n>
         This page will redirect automatically after a short period of

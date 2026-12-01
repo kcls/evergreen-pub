@@ -13,6 +13,7 @@ import {ContactStepComponent} from './contact-step.component';
 import {CardStepComponent} from './card-step.component';
 import {ReviewStepComponent} from './review-step.component';
 import {GetacardCompleteComponent} from './complete.component';
+import {GacLinkDirective} from './kiosk-link.directive';
 
 @NgModule({
   declarations: [
@@ -25,6 +26,7 @@ import {GetacardCompleteComponent} from './complete.component';
     CardStepComponent,
     ReviewStepComponent,
     GetacardCompleteComponent,
+    GacLinkDirective,
   ],
   imports: [
     CommonModule,

@@ -20,6 +20,10 @@ export class GetacardCompleteComponent implements OnInit, OnDestroy {
         public state: GetacardState,
     ) {}
 
+    get mailed(): boolean {
+        return this.state.registerResult.deliveryMethod === 'Mail';
+    }
+
     // Return to the session's starting point (a kiosk landing page's named
     // return destination, or kcls.org) -- the same place the idle timeout
     // would eventually redirect to.
