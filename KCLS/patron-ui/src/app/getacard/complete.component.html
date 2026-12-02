@@ -49,7 +49,9 @@
         </p>
         <p *ngIf="!mailed" i18n>
           Visit any
-          <a gacLink="https://kcls.bibliocommons.com/locations">KCLS library branch</a>
+          <a gacLink="https://kcls.bibliocommons.com/v2/locations?facilities=6a6b6d99f4e5db3d00c55a36">
+            staffed KCLS library branch
+          </a>
           to pick up and activate your card. Parents or guardians can help
           applicants under 18. Please bring:
         </p>
@@ -83,14 +85,14 @@
 
         <p *ngIf="mailed" i18n>
           No proof of address yet? You can still activate your card, but
-          you'll be limited to checking out 2 items, and the card will
+          you'll be limited to checking out 5 items, and the card will
           expire after 6 months. If your mailing address is different from
           your residence address, your residence address determines your
           eligibility.
         </p>
         <p *ngIf="!mailed" i18n>
           No proof of address yet? You can still pick up and activate your
-          card, but you'll be limited to checking out 2 items, and the card
+          card, but you'll be limited to checking out 5 items, and the card
           will expire after 6 months. If your mailing address is different
           from your residence address, your residence address determines
           your eligibility.
