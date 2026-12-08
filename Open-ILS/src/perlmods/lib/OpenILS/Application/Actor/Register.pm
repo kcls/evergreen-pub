@@ -48,6 +48,10 @@ my $PROVISIONAL_ECARD_GRP = 951;
 my $PROVISIONAL_ALL_ACCESS_GRP = 26; #  Online Registration
 my $ECARD_VERIFY_IDENT = 102;
 
+# Accounts in these groups do not count as an existing account when
+# checking for duplicates.
+my @DUPE_EXEMPT_GRPS = (901, 903); # Student Ecard, Teacher Ecard
+
 my @ecard_code_chars = ('C','D','F','H','J'..'N','P','R','T','V','W','X','3','4','7','9');
 sub generate_verify_code {
     my $string = '';
@@ -661,6 +665,30 @@ __PACKAGE__->register_method(
     }
 );
 
+# Returns the IDs of users matching the patron search, less those whose
+# profile is exempt from the duplicate check.  The patron search API can
+# limit to a profile group but not exclude one, so they are removed here.
+sub dupe_candidates {
+    my ($e, $search, $org_id) = @_;
+
+    my $ids = $U->storagereq(
+        'open-ils.storage.actor.user.crazy_search', 
+        $search,
+        1000,           # search limit
+        undef,          # sort
+        1,              # include inactive
+        $org_id,        # ws_ou
+        $org_id         # search_ou
+    );
+
+    return [] unless $ids && @$ids;
+
+    return $e->search_actor_user(
+        {id => $ids, profile => {'not in' => \@DUPE_EXEMPT_GRPS}},
+        {idlist => 1}
+    );
+}
+
 sub has_account {
     my ($self, $client, $token, $values) = @_;
     return OpenILS::Event->new('BAD_PARAMS') unless $token && ref $values eq 'HASH';
@@ -694,15 +722,7 @@ sub has_account {
     # KCLS searches everywhere
     my $root_org = $e->search_actor_org_unit({parent_ou => undef})->[0];
 
-    my $ids = $U->storagereq(
-        'open-ils.storage.actor.user.crazy_search', 
-        $search,
-        1000,           # search limit
-        undef,          # sort
-        1,              # include inactive
-        $root_org->id,  # ws_ou
-        $root_org->id   # search_ou
-    );
+    my $ids = dupe_candidates($e, $search, $root_org->id);
 
     return 0 if @$ids == 0; # no matching users found.
 
@@ -731,15 +751,7 @@ sub has_account {
         dob => {value => $dob, group => 0} # full DoB
     };
 
-    $ids = $U->storagereq(
-        'open-ils.storage.actor.user.crazy_search', 
-        $search,
-        1000,           # search limit
-        undef,          # sort
-        1,              # include inactive
-        $root_org->id,  # ws_ou
-        $root_org->id   # search_ou
-    );
+    $ids = dupe_candidates($e, $search, $root_org->id);
 
     if (@$ids) {
         $logger->info("Match(s) found on name and exact DoB: @$ids");
