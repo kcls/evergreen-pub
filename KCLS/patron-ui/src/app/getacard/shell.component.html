@@ -12,6 +12,20 @@
     </p>
   </div>
 
+  <!-- Kiosks sit in a library, so staff are on hand for patrons who
+       can't or would rather not complete the address-based form. -->
+  <div class="gac-callout" *ngIf="index === 0 && state.inKioskMode">
+    <p class="gac-callout-head" i18n>
+      Need a library card but don't have a permanent address?
+    </p>
+    <p i18n>
+      We may still have a path to an account for you. Skip this form and
+      connect with a KCLS staff member. Our team will help you with your
+      application process, whether you're unhoused, in a shelter or
+      temporary housing, or would rather not share your information online.
+    </p>
+  </div>
+
   <div class="gac-head">
     <h1 class="gac-title">{{current.label}}</h1>
     <span class="gac-count" i18n>Step {{index + 1}} of {{steps.length}}</span>

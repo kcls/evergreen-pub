@@ -69,6 +69,21 @@
   margin: 0;
 }
 
+/* Kiosk-only notice between the welcome and the first step. */
+.gac-callout {
+  margin-bottom: 24px;
+  font-size: 1.05rem;
+  color: var(--gac-ink);
+
+  p {
+    margin: 0;
+  }
+}
+
+.gac-callout-head {
+  font-weight: 600;
+}
+
 .gac-head {
   display: flex;
   align-items: baseline;
