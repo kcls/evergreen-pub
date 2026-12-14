@@ -23,7 +23,7 @@
         <div class="input-group-text" i18n>Search All Locations</div>
       </div>
       <input class="form-control" type="text"
-        i18n-placeholder placeholder="Name, email, etc. (minimum 3 characters)"
+        i18n-placeholder placeholder="Name (first, middle, last), email, primary phone. (min. 3 characters)"
         i18n-aria-label aria-label="Search pending patrons at all locations"
         (keyup.enter)="userSearch()"
         [ngModel]="searchTerms" (ngModelChange)="searchChanged($event)"/>
