@@ -59,6 +59,11 @@ my $EXPIRED_GRP = 16;
 my @EXPIRED_SCHOOL_MSGS = (
     'Original permission group prior to Patron Expiration: Student Ecard',
     'Original permission group prior to Patron Expiration: Teacher Ecard',
+    # We also need to check for regular teacher/student user messages since
+    # we didn't start tracking the previous profile info (from above) until
+    # after many student accounts had been moved to NO-CKO.
+    'Student Ecard: No physical checkouts. No computer/printing. No laptops.',
+    'Teacher Ecard: No physical checkouts. No computer/printing. No laptops.',
 );
 
 my @ecard_code_chars = ('C','D','F','H','J'..'N','P','R','T','V','W','X','3','4','7','9');
