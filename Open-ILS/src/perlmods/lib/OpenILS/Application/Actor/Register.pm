@@ -52,6 +52,15 @@ my $ECARD_VERIFY_IDENT = 102;
 # checking for duplicates.
 my @DUPE_EXEMPT_GRPS = (901, 903); # Student Ecard, Teacher Ecard
 
+# School ecard accounts are moved into this group when they expire,
+# leaving one of these patron messages as the record of their original
+# group.  Those accounts are exempt from the duplicate check as well.
+my $EXPIRED_GRP = 16;
+my @EXPIRED_SCHOOL_MSGS = (
+    'Original permission group prior to Patron Expiration: Student Ecard',
+    'Original permission group prior to Patron Expiration: Teacher Ecard',
+);
+
 my @ecard_code_chars = ('C','D','F','H','J'..'N','P','R','T','V','W','X','3','4','7','9');
 sub generate_verify_code {
     my $string = '';
@@ -665,9 +674,10 @@ __PACKAGE__->register_method(
     }
 );
 
-# Returns the IDs of users matching the patron search, less those whose
-# profile is exempt from the duplicate check.  The patron search API can
-# limit to a profile group but not exclude one, so they are removed here.
+# Returns the IDs of users matching the patron search, less those exempt
+# from the duplicate check: school ecard accounts, current or expired.
+# The patron search API can limit to a profile group but not exclude one,
+# so they are removed here.
 sub dupe_candidates {
     my ($e, $search, $org_id) = @_;
 
@@ -683,10 +693,29 @@ sub dupe_candidates {
 
     return [] unless $ids && @$ids;
 
-    return $e->search_actor_user(
+    $ids = $e->search_actor_user(
         {id => $ids, profile => {'not in' => \@DUPE_EXEMPT_GRPS}},
         {idlist => 1}
     );
+
+    return $ids unless @$ids;
+
+    my $expired = $e->search_actor_user(
+        {   id => $ids,
+            profile => $EXPIRED_GRP,
+            expire_date => {'<' => 'now'}
+        },
+        {idlist => 1}
+    );
+
+    return $ids unless @$expired;
+
+    my $msgs = $e->search_actor_usr_message(
+        {usr => $expired, message => \@EXPIRED_SCHOOL_MSGS});
+
+    my %exempt = map {$_->usr => 1} @$msgs;
+
+    return [grep {!$exempt{$_}} @$ids];
 }
 
 sub has_account {
