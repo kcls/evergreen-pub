@@ -12,11 +12,11 @@ const MAIN_DISTRICT_OF_RESIDENCE = ' KCLS'; // space is intentional
 
 // Tacoma residents must confirm they hold a Tacoma Public Library card
 // before registering for a reciprocal card.
-const TACOMA_DISTRICT_OF_RESIDENCE = 'Tacoma_Public_Library';
+const TACOMA_DISTRICT_OF_RESIDENCE = 'Tacoma Public Library';
 
 // Seattle residents may get an all-access card, but with hold
 // restrictions that the account step calls out.
-const SEATTLE_DISTRICT_OF_RESIDENCE = 'Seattle_Public_Library';
+const SEATTLE_DISTRICT_OF_RESIDENCE = 'Seattle Public Library';
 const JUV_AGE = 18; // years
 const PHONE_REGEX = /\d{3}-\d{3}-\d{4}/;
 
