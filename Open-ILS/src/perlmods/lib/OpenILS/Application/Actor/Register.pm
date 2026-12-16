@@ -249,11 +249,11 @@ sub lookup_address {
     my ($token, $addr) = @_;
 
     my $search = {
-        street  => $addr->{street1},
-        street2 => $addr->{street2},
-        city    => $addr->{city},
-        state   => $addr->{state},
-        zipcode => $addr->{post_code},
+        street    => $addr->{street1},
+        secondary => $addr->{street2},
+        city      => $addr->{city},
+        state     => $addr->{state},
+        zipcode   => $addr->{post_code},
     };
 
     return $U->request_one_stateless(
